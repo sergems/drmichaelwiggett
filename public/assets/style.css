@@ -234,3 +234,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 /* Keep the review carousel scrollable without showing a scrollbar */
 .reviews-viewport{scrollbar-width:none;-ms-overflow-style:none}
 .reviews-viewport::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* Center footer content on mobile */
+@media(max-width:720px){
+  .site-footer{text-align:center}
+  .brand-footer{align-self:center}
+  .footer-statement{margin-left:auto;margin-right:auto}
+  .footer-links{align-items:center}
+  .footer-cta{display:flex;flex-direction:column;align-items:center}
+  .footer-bottom{align-items:center;text-align:center}
+}
