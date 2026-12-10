@@ -126,3 +126,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .hours-card .text-link{color:#fff;border-bottom-color:#a9c9d6}
 @media(max-width:1000px){.contact-card{padding:36px 30px 32px}}
 @media(max-width:720px){.contact-details-grid{gap:18px}.contact-card{padding:31px 24px 28px}.contact-intro-card .contact-list{margin-top:28px}.contact-intro-card .contact-list a{padding:17px 0}.hours-card{margin-top:0;padding:31px 24px 28px}.hours-card .hours-list{margin:22px 0 20px}}
+
+/* Keep slogan headings on one visual line */
+.hero-premium h1,
+.page-hero h1,
+.faq-hero h1,
+.contact-hero h1,
+.form-premium h1,
+.legal-hero h1,
+.contact-intro-card h2,
+.info-modal-top h2{white-space:nowrap}
+@media(max-width:720px){
+  .hero-premium h1,
+  .page-hero h1,
+  .faq-hero h1,
+  .contact-hero h1,
+  .form-premium h1,
+  .legal-hero h1,
+  .contact-intro-card h2,
+  .info-modal-top h2{font-size:clamp(18px,5.7vw,24px)}
+}
