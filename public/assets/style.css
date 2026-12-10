@@ -146,3 +146,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
   .contact-intro-card h2,
   .info-modal-top h2{font-size:clamp(18px,5.7vw,24px)}
 }
+
+/* Slogan scale: 20% larger */
+.hero-premium h1,
+.page-hero h1,
+.faq-hero h1,
+.contact-hero h1,
+.form-premium h1,
+.legal-hero h1,
+.contact-intro-card h2,
+.info-modal-top h2{font-size:28.8px}
+@media(max-width:720px){
+  .hero-premium h1,
+  .page-hero h1,
+  .faq-hero h1,
+  .contact-hero h1,
+  .form-premium h1,
+  .legal-hero h1,
+  .contact-intro-card h2,
+  .info-modal-top h2{font-size:clamp(21.6px,6.84vw,28.8px)}
+}
