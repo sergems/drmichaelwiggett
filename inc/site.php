@@ -74,7 +74,7 @@ function render_header(string $title = '', string $description = ''): void
         <link rel="icon" href="<?= FAVICON_PATH ?>" type="image/x-icon">
         <link rel="apple-touch-icon" href="<?= LOGO_PATH ?>">
         <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="/assets/style.css"><title><?= esc($title) ?></title>
         <script type="application/ld+json"><?= json_encode(['@context'=>'https://schema.org','@type'=>'MedicalBusiness','name'=>SITE_NAME,'description'=>$description,'url'=>'https://drmichaelwiggett.co.za/','telephone'=>'+27 31 563 1314','email'=>EMAIL,'address'=>['@type'=>'PostalAddress','streetAddress'=>'75 Adelaide Tambo Drive','addressLocality'=>'Durban North','postalCode'=>'4051','addressCountry'=>'ZA']], JSON_UNESCAPED_SLASHES) ?></script>
     </head><body><a class="skip-link" href="#main-content">Skip to content</a>
