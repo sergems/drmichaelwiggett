@@ -10,3 +10,6 @@ body.modal-open{overflow:hidden}.info-modal{position:fixed;inset:0;z-index:30;di
 
 /* Free info pack CTA outline and glow */
 .button.js-info-pack-trigger{border:1px solid #8fb3c0;box-shadow:0 0 0 1px rgba(197,219,227,.28),0 0 22px rgba(45,102,129,.38),0 12px 28px rgba(11,31,51,.2)}.button.js-info-pack-trigger:hover{box-shadow:0 0 0 1px rgba(255,255,255,.46),0 0 30px rgba(90,162,184,.58),0 15px 34px rgba(11,31,51,.26)}.nav-link.js-info-pack-trigger{padding:10px 12px;border:1px solid var(--accent);box-shadow:0 0 14px rgba(201,132,98,.25)}.footer-links a.js-info-pack-trigger{border:1px solid var(--accent);padding:6px 10px;box-shadow:0 0 16px rgba(201,132,98,.28)}.info-modal-form .button.js-info-pack-trigger{box-shadow:none}
+
+/* Match the free info pack nav link to the primary menu weight */
+.nav-link.js-info-pack-trigger{font-weight:400}
