@@ -1,28 +1,13 @@
 (() => {
-  const menuToggle = document.querySelector('.menu-toggle');
-  const navigation = document.querySelector('#site-navigation');
-
-  if (menuToggle && navigation) {
-    menuToggle.addEventListener('click', () => {
-      const open = navigation.classList.toggle('is-open');
-      menuToggle.setAttribute('aria-expanded', String(open));
-    });
-
-    navigation.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        navigation.classList.remove('is-open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
-  document.querySelectorAll('a[href^="#"]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      const target = document.querySelector(link.getAttribute('href'));
-      if (target) {
-        event.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('#site-navigation');
+  if (!toggle || !nav) return;
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(open));
   });
+  nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+    nav.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
 })();

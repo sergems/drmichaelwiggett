@@ -1,12 +1,13 @@
 {
   "routes": [
     {"path":"/","title":"Home"},
+    {"path":"/free-info-pack/","title":"Free info pack"},
     {"path":"/philosophy/","title":"Our philosophy"},
     {"path":"/treatment/chiropractic/","title":"Chiropractic treatment"},
     {"path":"/treatment/shockwave/","title":"Shockwave treatment"},
     {"path":"/gallery/","title":"Gallery"},
-    {"path":"/contact/","title":"Contact"},
-    {"path":"/free-info-pack/","title":"Free info pack"},
-    {"path":"/legal/","title":"Legal & privacy"}
+    {"path":"/contact/","title":"Contact us"},
+    {"path":"/legal/","title":"Legal & privacy"},
+    {"path":"/conditions/:condition/","title":"Condition treatment"}
   ]
 }
