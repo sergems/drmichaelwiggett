@@ -1,0 +1,12 @@
+{
+  "routes": [
+    {"path":"/","title":"Home"},
+    {"path":"/philosophy/","title":"Our philosophy"},
+    {"path":"/treatment/chiropractic/","title":"Chiropractic treatment"},
+    {"path":"/treatment/shockwave/","title":"Shockwave treatment"},
+    {"path":"/gallery/","title":"Gallery"},
+    {"path":"/contact/","title":"Contact"},
+    {"path":"/free-info-pack/","title":"Free info pack"},
+    {"path":"/legal/","title":"Legal & privacy"}
+  ]
+}
