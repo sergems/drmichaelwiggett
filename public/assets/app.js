@@ -134,6 +134,9 @@
     const previous = carousel.querySelector('[data-review-prev]');
     const next = carousel.querySelector('[data-review-next]');
     const status = carousel.querySelector('[data-review-status]');
+    let autoTimer = null;
+    let userPaused = false;
+    const autoDelay = 6500;
     const step = () => {
       const card = cards[0];
       if (!card) return viewport.clientWidth;
@@ -150,15 +153,49 @@
       if (previous) previous.disabled = viewport.scrollLeft <= 2;
       if (next) next.disabled = viewport.scrollLeft + viewport.clientWidth >= viewport.scrollWidth - 2;
     };
+    const atEnd = () => viewport.scrollLeft + viewport.clientWidth >= viewport.scrollWidth - 2;
+    const scheduleAuto = () => {
+      window.clearTimeout(autoTimer);
+      if (reduceMotion.matches || userPaused || document.hidden) return;
+      autoTimer = window.setTimeout(() => {
+        if (atEnd()) {
+          viewport.scrollTo({ left: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        } else {
+          viewport.scrollBy({ left: step() * Math.max(1, visible() - 1), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        }
+        window.setTimeout(update, reduceMotion.matches ? 0 : 350);
+        scheduleAuto();
+      }, autoDelay);
+    };
     const move = (direction) => {
       viewport.scrollBy({ left: direction * step() * Math.max(1, visible() - 1), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
       window.setTimeout(update, reduceMotion.matches ? 0 : 350);
+      scheduleAuto();
     };
     previous?.addEventListener('click', () => move(-1));
     next?.addEventListener('click', () => move(1));
     viewport.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    reduceMotion.addEventListener?.('change', update);
-    update();
+    carousel.addEventListener('mouseenter', () => { userPaused = true; window.clearTimeout(autoTimer); });
+    carousel.addEventListener('mouseleave', () => { userPaused = false; scheduleAuto(); });
+    carousel.addEventListener('focusin', () => { userPaused = true; window.clearTimeout(autoTimer); });
+    carousel.addEventListener('focusout', (event) => {
+      if (!carousel.contains(event.relatedTarget)) { userPaused = false; scheduleAuto(); }
+    });
+    carousel.addEventListener('touchstart', () => { userPaused = true; window.clearTimeout(autoTimer); }, { passive: true });
+    carousel.addEventListener('touchend', () => {
+      window.setTimeout(() => { userPaused = false; scheduleAuto(); }, 2500);
+    }, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) window.clearTimeout(autoTimer);
+      else scheduleAuto();
+    });
+    window.addEventListener('resize', () => { update(); scheduleAuto(); });
+    reduceMotion.addEventListener?.('change', () => { update(); scheduleAuto(); });
+    window.requestAnimationFrame(() => {
+      const maxStart = Math.max(0, cards.length - visible());
+      viewport.scrollLeft = step() * Math.floor(Math.random() * (maxStart + 1));
+      update();
+      scheduleAuto();
+    });
   }
 })();
