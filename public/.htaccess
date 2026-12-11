@@ -1,0 +1,11 @@
+DirectoryIndex index.php
+
+RewriteEngine On
+
+# Keep real files and directories (CSS, JavaScript, images, PDFs) served directly.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Send all application routes to the PHP front controller.
+RewriteRule ^ index.php [L,QSA]

@@ -12,6 +12,7 @@ if ($path !== '/' && is_file($file)) {
             'webp' => 'image/webp',
             'svg' => 'image/svg+xml',
             'ico' => 'image/x-icon',
+            'pdf' => 'application/pdf',
         ];
         $extension = strtolower(pathinfo($file, PATHINFO_EXTENSION));
         if (isset($types[$extension])) header('Content-Type: ' . $types[$extension]);

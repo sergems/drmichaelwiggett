@@ -7,7 +7,19 @@ const INFO_PACK_TOKEN_TTL = 604800;
 function info_pack_secret(): string
 {
     $secret = (string) (getenv('INFO_PACK_SECRET') ?: '');
-    return $secret !== '' ? $secret : hash('sha256', SITE_NAME . '|private-info-pack-token|change-me');
+    if ($secret !== '') {
+        return $secret;
+    }
+
+    $secret_file = dirname(__DIR__) . '/private/.info-pack-secret';
+    if (is_file($secret_file)) {
+        $stored = trim((string) file_get_contents($secret_file));
+        if ($stored !== '') {
+            return $stored;
+        }
+    }
+
+    return hash('sha256', SITE_NAME . '|private-info-pack-token|fallback');
 }
 
 function info_pack_file(): string
